@@ -10,7 +10,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.165%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Capacitor 9](https://img.shields.io/badge/Capacitor-9-119EFF?logo=capacitor&logoColor=white)](https://capacitorjs.com/)
-[![Tests](https://img.shields.io/badge/tests-376%20passing-success)](#testing)
+[![Tests](https://img.shields.io/badge/tests-436%20passing-success)](#testing)
 
 </div>
 
@@ -22,7 +22,9 @@ In an emergency, a person in trouble often has only a bad network — the edge o
 cell, congested 2G, or a nearly-dead connection. Uploading a full voice recording
 or waiting on a phone call can take tens of seconds or simply fail, and a
 responder sees **nothing** until the whole thing arrives. People also panic in
-their own language, not in a form.
+their own language, not in a form. And when the mobile data drops out entirely —
+mid-incident, while someone is being moved — the map goes stale at the worst
+possible moment.
 
 ## The solution
 
@@ -37,23 +39,28 @@ EchoSOS splits one emergency message into **tiers** so the control room gets
   structured fields — incident type, injured count, a scored urgency with a
   plain-language reason — using simple rules, no LLM.
 
-A responder **dashboard** shows every incident live over WebSocket, with a map.
-When there is no data at all, a **SMS fallback** builds one short text the caller
-can send from the stock messaging app.
+Once help is on the way, EchoSOS keeps the two sides connected: the caller's
+phone **streams its live location** to the dashboard, the caller sees an **ETA
+card** counting down, and if mobile data disappears the phone **falls back to
+automatic SMS location updates** — every 60 seconds, with no interaction at all.
+
+A responder **dashboard** shows every incident live over WebSocket, with a map,
+response-time tracking, and a resolve/reopen lifecycle.
 
 ---
 
 ## Screenshots
 
-|  Dashboard (responder, PC)  |  Incident details  |
+|  Dashboard — live incident + location tracking (responder, PC)  |  Incident details  |
 |:---:|:---:|
-| ![Dashboard overview](docs/screenshots/dashboard_overview.png) | ![Incident details](docs/screenshots/incident_details.png) |
+| ![Dashboard with live location tracking](docs/screenshots/dashboard_overview.png) | ![Incident details](docs/screenshots/incident_details.png) |
 
-|  Home-screen widget  |  Speak page  |  Acknowledged + first-aid tips  |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/phone-widget.jpeg" width="200" alt="Home-screen SOS widget" /> | <img src="docs/screenshots/phone-speak.jpeg" width="200" alt="Speak page" /> | <img src="docs/screenshots/phone-ack-tips.png" width="200" alt="Acknowledged with first-aid tips" /> |
+|  Speak page (caller app)  |  "Help arriving" ETA + acknowledgement + first-aid  |
+|:---:|:---:|
+| <img src="docs/screenshots/phone-speak.jpeg" width="220" alt="Speak page" /> | <img src="docs/screenshots/phone-ack-tips.png" width="220" alt="ETA tracker, acknowledgement and first-aid tips" /> |
 
-> See also the [**Connect phone** QR flow](docs/screenshots/connect_phone_qr.png).
+> See also the [**Connect phone** QR flow](docs/screenshots/connect_phone_qr.png)
+> and the [home-screen SOS widget](docs/screenshots/phone-widget.jpeg).
 
 ---
 
@@ -89,7 +96,8 @@ flowchart TD
     subgraph Phone["📱 Caller phone (Android app / browser)"]
         Speak["Speak page<br/>record + low-bitrate encode"]
         Widget["Home-screen SOS widget<br/>one-tap deep link"]
-        SMSc["SMS fallback<br/>(no data)"]
+        Live["Live location<br/>watchPosition → /location"]
+        SMSc["Auto SMS fallback<br/>(no data, native plugin)"]
     end
 
     subgraph Net["Public HTTPS"]
@@ -97,22 +105,23 @@ flowchart TD
     end
 
     subgraph Backend["FastAPI backend"]
-        API["API + WebSocket<br/>/api/alert, /api/transcribe, /ws/dashboard"]
+        API["API + WebSocket<br/>/api/alert, /api/transcribe,<br/>/location, /ws/dashboard"]
         Pipe["Pipeline<br/>Tier 0→1→2→3"]
         STT["STT<br/>Whisper / IndicConformer"]
         Extract["Extraction<br/>rule-based triage"]
         Store["Store<br/>in-memory incidents"]
     end
 
-    Dash["🖥️ Responder dashboard<br/>live cards + map"]
+    Dash["🖥️ Responder dashboard<br/>live cards + map + lifecycle"]
     Geo["Nominatim<br/>address lookup"]
 
     Speak -->|alert + voice| CF --> API
     Widget -->|echosos://sos| Speak
+    Live -->|GPS pings| CF
     API --> Pipe --> STT --> Extract --> Store
-    Store -->|WebSocket| Dash
+    Store -->|WebSocket: incidents, location, lifecycle| Dash
     Store -.best effort.-> Geo
-    SMSc -.->|SOS text| Gateway["SMS gateway<br/>(mock: simulate_sms.py)"] -->|/api/sms-inbound| API
+    SMSc -.->|SOS + location text| Gateway["SMS gateway<br/>(mock: simulate_sms.py)"] -->|/api/sms-inbound| API
 ```
 
 ---
@@ -123,19 +132,45 @@ flowchart TD
 - Record in **English, Hindi or Kannada**; low-bitrate Opus keeps packets tiny.
 - **Scored urgency** (low / medium / high) with a **visible plain-language
   reason**, so responders see *why* something was ranked high.
+- **Hard-trigger keywords** for life-critical categories — including
+  **kidnapping / abduction** (English, Hindi and Kannada, in both native script
+  and romanized forms), which forces **HIGH urgency + crime**.
+- **Code-switched loanwords** handled: common English emergency words spoken
+  inside a Hindi/Kannada sentence (e.g. *accident*, *bleeding*, *fire*, *police*
+  transliterated into Devanagari/Kannada) are matched, so a mixed-language
+  message no longer under-triages.
+
+**Live tracking & ETA**
+- **Live location tracking** for active incidents: while the phone has data, it
+  streams its GPS fix to the backend, which broadcasts it over WebSocket. The
+  dashboard shows a **pulsing "LIVE" marker**, the **path travelled**, and marks
+  the incident live when a fix arrived in the last few seconds.
+- **"Help arriving" ETA card** on the caller's screen once the alert is
+  acknowledged — a countdown and progress bar ("Responder dispatched" → "on the
+  way" → "nearby" → "arriving now"). It is clearly labelled *estimated — not
+  live tracking*.
 
 **Resilience**
-- **Offline queue:** a message captured while offline is held and retried
-  automatically.
-- **SMS fallback (no data):** builds one short SMS and opens the messaging app
+- **Automatic offline SMS (no data):** on the native Android app, if the phone
+  goes offline while an incident is active, EchoSOS sends **one SOS SMS
+  immediately and then one every 60 seconds** with the latest GPS fix — **zero
+  user interaction** — via a custom Capacitor plugin that calls Android's
+  `SmsManager` directly. It stops automatically on reconnect.
+- **Manual SMS fallback:** builds one short SMS and opens the messaging app
   pre-filled. Format (fits in 160 chars):
   ```
   SOS <code> <T> <N> <lat>,<lon>   [optional free text]
   ```
   `<T>` = `A` accident / `F` fire / `M` medical / `P` police. Example:
   `SOS K3F9 A 2 12.9063,77.5656`
+- **Offline queue:** a message captured while offline is held and retried
+  automatically.
 
 **Responder tools**
+- **Incident lifecycle:** mark **arrived** (records a server-computed response
+  time), **resolve** / **reopen**, and **delete**. Resolved incidents grey out
+  and sort to the bottom; an **Active / Resolved / All** filter (default Active)
+  keeps the board focused. All changes broadcast live over WebSocket.
 - **Acknowledgement** so the caller can see help is coming, plus **first-aid
   tips** surfaced on the phone.
 - **Address lookup** from coordinates via OpenStreetMap Nominatim (best-effort,
@@ -230,7 +265,7 @@ Defaults work out of the box. Key variables:
 | `GEOCODING_ENABLED` | `1` on (default), `0` never geocode. |
 | `ADDRESS_LANG` | Language for returned addresses (default `en`). |
 | `NOMINATIM_URL` | Optional: point at a self-hosted Nominatim. |
-| `VITE_SMS_NUMBER` (frontend) | SMS fallback destination. **Fake placeholder by default — never a real emergency number.** |
+| `VITE_SMS_NUMBER` (frontend) | SMS fallback / auto-SMS destination. **Fake placeholder by default — never a real emergency number.** |
 | `VITE_API_BASE` (frontend) | Absolute API base for the native build; empty for web. |
 
 ### Run (local, three terminals from the project root)
@@ -258,6 +293,10 @@ A real phone mic needs HTTPS. Expose the backend with a tunnel — the
 cloudflared tunnel --url http://localhost:8000 --metrics localhost:20241
 ```
 
+> **Note:** live location tracking and the automatic offline-SMS fallback are
+> features of the **native Android app** (GPS + `SmsManager`), not the mobile
+> browser.
+
 ### Build & install the Android APK
 
 ```bash
@@ -267,8 +306,9 @@ npm run cap:apk
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Full phone walkthrough (QR connect, widget, troubleshooting):
-[`docs/PHONE_APP_SETUP.md`](docs/PHONE_APP_SETUP.md).
+The app requests microphone, location and **SMS** permissions at launch (SMS is
+used only for the no-data location fallback). Full phone walkthrough (QR connect,
+widget, troubleshooting): [`docs/PHONE_APP_SETUP.md`](docs/PHONE_APP_SETUP.md).
 
 ### Simulate inbound SMS
 
@@ -285,21 +325,22 @@ duplicate) to `/api/sms-inbound`. **It does not talk to any real SMS provider.**
 ## Testing
 
 ```bash
-# Backend (pytest) — 293 tests
+# Backend (pytest) — 312 tests
 uv run pytest -q
 
-# Frontend (vitest) + production build — 83 tests
+# Frontend (vitest) + production build — 124 tests
 cd frontend && npm test && npm run build
 ```
 
-**376 tests pass** in total (293 backend + 83 frontend).
+**436 tests pass** in total (312 backend + 124 frontend).
 
 The **golden triage set** ([`backend/tests/golden_triage.yaml`](backend/tests/golden_triage.yaml))
-is a regression suite of **129 cases** covering English, Hindi and Kannada in
+is a regression suite of **138 cases** covering English, Hindi and Kannada in
 both native script and romanized forms — fire, drowning, stabbing, armed
-threats, theft-with-screaming, medical collapse, minor cuts, negations, and
-more. Each case asserts a `min_urgency` (under-triage is a **hard failure**) and
-optionally a `max_urgency` (over-triage is reported). See
+threats, kidnapping, theft-with-screaming, medical collapse, minor cuts,
+negations, code-switched loanwords, and more. Each case asserts a `min_urgency`
+(under-triage is a **hard failure**) and optionally a `max_urgency` (over-triage
+is reported). See
 [`backend/tests/test_golden_triage.py`](backend/tests/test_golden_triage.py).
 
 ---
@@ -308,15 +349,21 @@ optionally a `max_urgency` (over-triage is reported). See
 
 **Current limitations**
 - **Mock SMS gateway** — `scripts/simulate_sms.py` only; no real provider wired.
+  The native auto-SMS fallback sends through the phone's own carrier, but the
+  *inbound* side is still mocked.
 - **Quick tunnel for the demo** — cloudflared's URL changes every restart.
 - **Rule-based extraction** — no LLM; triage is keyword/pattern scoring.
-- **In-memory store** — incidents are lost on backend restart.
+- **In-memory store** — incidents (and their location history) are lost on
+  backend restart.
+- **ETA is a mock** — the "help arriving" countdown is a deterministic estimate,
+  not real dispatch data, and is labelled as such.
 - **Hindi/Kannada tips need native-speaker review** before any real use.
 - **Public Nominatim** — bound by its usage policy; self-host for production.
 
 **Roadmap** _(not built yet)_
-- Persistent storage for incidents.
+- Persistent storage for incidents and location history.
 - A real SMS provider integration (e.g. Twilio) behind `/api/sms-inbound`.
+- Real responder-position data behind the ETA card.
 - A stable hosted deployment instead of a quick tunnel.
 - Reviewed, localized first-aid guidance.
 
@@ -331,7 +378,7 @@ EchoSOS/
 │   ├── data/
 │   └── tests/      # incl. golden_triage.yaml
 ├── frontend/       # React + Vite dashboard & Speak page; Capacitor Android
-│   ├── android/
+│   ├── android/    # native wrapper + custom SMS plugin
 │   ├── public/
 │   └── src/
 ├── docs/           # BENCHMARK.md, PHONE_APP_SETUP.md, screenshots, logo
