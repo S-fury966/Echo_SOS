@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtualenv
+.venv/
+
+# Local env
+.env
+
+# Whisper model cache
+models/
+.cache/huggingface/
+huggingface/
+
+# Temp audio in samples (but keep the samples folder and real clips)
+samples/*.tmp
+
+# local voice samples (keep the folder, not the recordings)
+samples/*
+!samples/.gitkeep
+
+# Tier 3 stored recordings (keep the folder, not the recordings)
+backend/data/*
+!backend/data/audio
+backend/data/audio/*
+!backend/data/audio/.gitkeep

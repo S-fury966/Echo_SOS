@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">EchoSOS</string>
+    <string name="title_activity_main">EchoSOS</string>
+    <string name="package_name">com.echosos.app</string>
+    <string name="custom_url_scheme">com.echosos.app</string>
+
+    <!-- Home-screen SOS widget -->
+    <string name="widget_label">EchoSOS</string>
+    <string name="widget_sos">SOS</string>
+    <string name="widget_app_name">EchoSOS</string>
+    <string name="widget_tap_hint">Tap for emergency</string>
+    <string name="widget_description">One-tap emergency SOS</string>
+</resources>

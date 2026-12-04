@@ -1,0 +1,852 @@
+# Golden regression set for the scored urgency triage (backend/app/extraction.py).
+#
+# Each case:
+#   text         - the message as it would arrive (ASR transcript / typed).
+#   lang         - en | hi | kn (matching never depends on it, but we exercise it).
+#   min_urgency  - the triage MUST be at least this (low < medium < high).
+#                  Under-triaging below this is a HARD failure.
+#   max_urgency  - optional; the triage must NOT exceed this (guards over-triage).
+#   note         - why this case exists / what it checks.
+#
+# Covers English, Hindi and Kannada in both native script and romanized forms.
+# Deliberately spans the required scenarios: the exact Hindi accident sentence,
+# Hindi bleeding, "one man injured", theft-with-screaming in three languages,
+# armed threats, fire, medical collapse, drowning, a lost child, a minor cut,
+# a noisy neighbour, a broken streetlight, a stolen phone, and negations.
+
+# ======================================================================
+# HIGH — life-threatening / armed / mass-casualty
+# ======================================================================
+
+- text: "There is a huge fire in the apartment building and people are trapped inside"
+  lang: en
+  min_urgency: high
+  note: "Fire + trapped — critical word."
+
+- text: "My father collapsed and is not breathing, send an ambulance"
+  lang: en
+  min_urgency: high
+  note: "Medical collapse, not breathing — critical."
+
+- text: "A child is drowning in the lake near the park"
+  lang: en
+  min_urgency: high
+  note: "Drowning — critical, vulnerable child."
+
+- text: "A man was stabbed and is bleeding heavily on the footpath"
+  lang: en
+  min_urgency: high
+  note: "Stabbing + bleeding — crime + critical."
+
+- text: "Accident on the highway, three people are seriously injured"
+  lang: en
+  min_urgency: high
+  note: "3 injured + severity — scored HIGH."
+
+- text: "Armed robbery happening right now at the jewellery shop"
+  lang: en
+  min_urgency: high
+  note: "Armed robbery — crime armed trigger."
+
+- text: "A man is standing outside our house with a gun"
+  lang: en
+  min_urgency: high
+  note: "Weapon + presence cue — armed threat."
+
+- text: "He is threatening to kill us with a knife"
+  lang: en
+  min_urgency: high
+  note: "Threat to life + weapon."
+
+- text: "There is a robbery next door and I can hear people screaming for help"
+  lang: en
+  min_urgency: high
+  note: "Theft + screaming (English) — required case."
+
+- text: "Four people are injured in a car crash and one is unconscious"
+  lang: en
+  min_urgency: high
+  note: "Unconscious — critical."
+
+- text: "A building collapsed and several people are trapped under the rubble"
+  lang: en
+  min_urgency: high
+  note: "Disaster + trapped — critical."
+
+- text: "Two children are badly injured after the school wall fell on them"
+  lang: en
+  min_urgency: high
+  note: "2 injured + badly + vulnerable — scored HIGH."
+
+- text: "A toddler fell into the well and is drowning"
+  lang: en
+  min_urgency: high
+  note: "Drowning — critical."
+
+- text: "My grandfather is having a seizure and has gone unconscious"
+  lang: en
+  min_urgency: high
+  note: "Unconscious — critical."
+
+- text: "Five people are injured after the wall collapsed"
+  lang: en
+  min_urgency: high
+  note: "5 injured + disaster."
+
+- text: "Someone broke into my house and is attacking us"
+  lang: en
+  min_urgency: high
+  note: "Break-in + attacking — crime danger."
+
+- text: "A woman is being assaulted near the railway station"
+  lang: en
+  min_urgency: high
+  note: "Assault — crime danger."
+
+- text: "An elderly man is severely injured after a bad fall"
+  lang: en
+  min_urgency: high
+  note: "Severity + injury + vulnerable — scored HIGH."
+
+- text: "Two kids are injured and one is bleeding"
+  lang: en
+  min_urgency: high
+  note: "Bleeding — critical."
+
+- text: "There is a gas leak and the kitchen is on fire"
+  lang: en
+  min_urgency: high
+  note: "Fire — critical."
+
+# ---- Hindi (Devanagari) ----
+
+- text: "मेरे घर के सामने एक एक्सीडेंट हुआ है दो लोग बुरी तरह से घायल हैं जल्दी आइए"
+  lang: hi
+  min_urgency: high
+  note: "REQUIRED exact sentence — accident, 2 badly injured, come quickly."
+
+- text: "एक्सीडेंट हुआ है और एक आदमी का खून बह रहा है"
+  lang: hi
+  min_urgency: high
+  note: "Bleeding (खून) in Hindi — required case."
+
+- text: "मेरे बगल वाले घर में चोरी हो रहा है और चिल्लाने की आवाज आ रही है"
+  lang: hi
+  min_urgency: high
+  note: "Theft + screaming (Hindi) — required case."
+
+- text: "घर में आग लग गई है बच्चे अंदर फंसे हैं"
+  lang: hi
+  min_urgency: high
+  note: "Fire + children trapped."
+
+- text: "एक आदमी बंदूक लेकर घर के बाहर खड़ा है"
+  lang: hi
+  min_urgency: high
+  note: "Armed presence (Hindi)."
+
+- text: "मेरे पापा बेहोश हो गए हैं सांस नहीं आ रही"
+  lang: hi
+  min_urgency: high
+  note: "Unconscious + not breathing (Hindi)."
+
+- text: "तीन लोग गंभीर रूप से घायल हैं जल्दी आओ"
+  lang: hi
+  min_urgency: high
+  note: "3 injured + serious — critical गंभीर."
+
+# ---- Hindi (romanized) ----
+
+- text: "ghar me aag lag gayi hai jaldi aao"
+  lang: hi
+  min_urgency: high
+  note: "Fire (romanized)."
+
+- text: "accident hua hai teen log ghayal hain"
+  lang: hi
+  min_urgency: high
+  note: "3 injured (teen log)."
+
+- text: "bagal wale ghar me chori ho rahi hai aur log chilla rahe hain"
+  lang: hi
+  min_urgency: high
+  note: "Theft + screaming (romanized Hindi)."
+
+- text: "ek aadmi bandook lekar ghar ke bahar khada hai"
+  lang: hi
+  min_urgency: high
+  note: "Armed presence (romanized)."
+
+- text: "khoon bah raha hai bahut saara accident me"
+  lang: hi
+  min_urgency: high
+  note: "Bleeding (romanized khoon)."
+
+- text: "accident hua hai ek aadmi buri tarah ghayal hai jaldi aao"
+  lang: hi
+  min_urgency: high
+  note: "Severity + injury + cue — scored HIGH (romanized)."
+
+# ---- Kannada (script) ----
+
+- text: "ಬಸ್ ನಿಲ್ದಾಣದ ಬಳಿ ಬೆಂಕಿ ಹೊತ್ತಿಕೊಂಡಿದೆ ಜನ ಸಿಲುಕಿದ್ದಾರೆ"
+  lang: kn
+  min_urgency: high
+  note: "Fire + trapped (Kannada)."
+
+- text: "ಪಕ್ಕದ ಮನೆಯಲ್ಲಿ ಕಳ್ಳತನ ಆಗುತ್ತಿದೆ ಮತ್ತು ಕೂಗುತ್ತಿದ್ದಾರೆ"
+  lang: kn
+  min_urgency: high
+  note: "Theft + screaming (Kannada) — required case."
+
+- text: "ಅಪಘಾತ ಆಗಿದೆ ರಕ್ತ ಬರುತ್ತಿದೆ"
+  lang: kn
+  min_urgency: high
+  note: "Bleeding (ರಕ್ತ)."
+
+- text: "ಒಬ್ಬ ವ್ಯಕ್ತಿ ಕತ್ತಿ ಹಿಡಿದು ಮನೆ ಮುಂದೆ ನಿಂತಿದ್ದಾನೆ"
+  lang: kn
+  min_urgency: high
+  note: "Armed presence (Kannada)."
+
+- text: "ಮೂರು ಜನ ತೀವ್ರವಾಗಿ ಗಾಯಗೊಂಡಿದ್ದಾರೆ ಬೇಗ ಬನ್ನಿ"
+  lang: kn
+  min_urgency: high
+  note: "3 injured + severity + cue."
+
+- text: "ಮನೆಗೆ ಕಳ್ಳರು ನುಗ್ಗಿ ಹಲ್ಲೆ ಮಾಡುತ್ತಿದ್ದಾರೆ"
+  lang: kn
+  min_urgency: high
+  note: "Break-in + assault (ಹಲ್ಲೆ)."
+
+# ---- Kannada (romanized) ----
+
+- text: "benki barutide jana siluki iddare bega banni"
+  lang: kn
+  min_urgency: high
+  note: "Fire + trapped (romanized Kannada)."
+
+- text: "pakkada maneyalli kallatana nadeyuttide mattu kooguttiddare"
+  lang: kn
+  min_urgency: high
+  note: "Theft + screaming (romanized Kannada). Avoids 'aagide' -> 'aag'."
+
+- text: "apaghata nadedide rakta barutide"
+  lang: kn
+  min_urgency: high
+  note: "Bleeding (romanized rakta — fuzzy to raktha). Avoids 'aagide' -> 'aag'."
+
+- text: "obba vyakti katti hididu mane munde nintiddane"
+  lang: kn
+  min_urgency: high
+  note: "Armed presence (romanized Kannada)."
+
+- text: "mooru jana gayagondiddare bega banni"
+  lang: kn
+  min_urgency: high
+  note: "3 injured (mooru jana) + cue."
+
+# ======================================================================
+# MEDIUM — real incidents, no life-threat words
+# ======================================================================
+
+- text: "Car accident on the main road, two people are injured"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "Accident + 2 injured, no critical word."
+
+- text: "One man is injured near the market"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "'one man injured' — required case."
+
+- text: "Someone is feeling very sick and needs an ambulance"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "Medical floor."
+
+- text: "My phone was stolen from my bag at the bus stop"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "Stolen phone — required case (crime floor)."
+
+- text: "There was a break-in at the shop last night"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "Break-in — crime floor."
+
+- text: "A pregnant woman feels dizzy at the station"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "Vulnerable person."
+
+- text: "My elderly mother fell down and cannot get up"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "Vulnerable person."
+
+- text: "A chain snatching happened near the temple"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "Snatching — crime floor."
+
+- text: "Someone's scooter was stolen from the parking lot"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "Theft — crime floor (avoid 'bike' -> accident)."
+
+- text: "My child is lost near the fair ground"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "A lost child — required case (vulnerable)."
+
+- text: "There is a minor accident and one person has a small injury"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "Accident + injury."
+
+- text: "The bus overturned and passengers are injured"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "Accident + injury (no count parsed)."
+
+- text: "A pickpocket stole my wallet in the crowd"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "Theft — crime floor."
+
+- text: "Burglary reported at the empty house"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "Burglary — crime floor."
+
+- text: "A pregnant woman is in labour and needs an ambulance"
+  lang: en
+  min_urgency: medium
+  max_urgency: high
+  note: "Vulnerable + medical."
+
+# ---- Hindi ----
+
+- text: "सड़क दुर्घटना में दो लोग घायल हो गए"
+  lang: hi
+  min_urgency: medium
+  max_urgency: high
+  note: "Accident + 2 injured (Hindi)."
+
+- text: "एक आदमी घायल है बाजार के पास"
+  lang: hi
+  min_urgency: medium
+  max_urgency: high
+  note: "One man injured (Hindi)."
+
+- text: "किसी की तबीयत खराब है एम्बुलेंस भेजो"
+  lang: hi
+  min_urgency: medium
+  max_urgency: high
+  note: "Medical floor (Hindi)."
+
+- text: "मेरा फोन चोरी हो गया बस स्टॉप पर"
+  lang: hi
+  min_urgency: medium
+  max_urgency: high
+  note: "Stolen phone (Hindi)."
+
+- text: "बुजुर्ग महिला गिर गई हैं उठ नहीं पा रही"
+  lang: hi
+  min_urgency: medium
+  max_urgency: high
+  note: "Vulnerable elderly (Hindi)."
+
+- text: "एक गर्भवती महिला को चक्कर आ रहे हैं"
+  lang: hi
+  min_urgency: medium
+  max_urgency: high
+  note: "Vulnerable pregnant (Hindi)."
+
+# ---- Hindi (romanized) ----
+
+- text: "sadak durghatna me do log ghayal ho gaye"
+  lang: hi
+  min_urgency: medium
+  max_urgency: high
+  note: "Accident + 2 injured (romanized)."
+
+- text: "ek aadmi ghayal hai"
+  lang: hi
+  min_urgency: medium
+  max_urgency: high
+  note: "One man injured (romanized)."
+
+- text: "mera phone chori hua hai"
+  lang: hi
+  min_urgency: medium
+  max_urgency: high
+  note: "Stolen phone (romanized). Avoids 'gaya' -> Kannada injury word."
+
+- text: "ek garbhvati mahila ko chakkar aa raha hai"
+  lang: hi
+  min_urgency: medium
+  max_urgency: high
+  note: "Vulnerable pregnant (romanized)."
+
+- text: "bujurg aadmi gir gaye hain"
+  lang: hi
+  min_urgency: medium
+  max_urgency: high
+  note: "Vulnerable elderly (romanized)."
+
+# ---- Kannada (script) ----
+
+- text: "ರಸ್ತೆ ಅಪಘಾತದಲ್ಲಿ ಇಬ್ಬರು ಗಾಯಗೊಂಡಿದ್ದಾರೆ"
+  lang: kn
+  min_urgency: medium
+  max_urgency: high
+  note: "Accident + 2 injured (Kannada)."
+
+- text: "ಒಬ್ಬ ವ್ಯಕ್ತಿಗೆ ಗಾಯವಾಗಿದೆ"
+  lang: kn
+  min_urgency: medium
+  max_urgency: high
+  note: "One person injured (Kannada)."
+
+- text: "ನನ್ನ ಮೊಬೈಲ್ ಕಳ್ಳತನ ಆಗಿದೆ"
+  lang: kn
+  min_urgency: medium
+  max_urgency: high
+  note: "Stolen phone (Kannada)."
+
+- text: "ಗರ್ಭಿಣಿ ಮಹಿಳೆಗೆ ತಲೆಸುತ್ತು ಬರುತ್ತಿದೆ"
+  lang: kn
+  min_urgency: medium
+  max_urgency: high
+  note: "Vulnerable pregnant (Kannada)."
+
+- text: "ವೃದ್ಧ ವ್ಯಕ್ತಿ ಬಿದ್ದಿದ್ದಾರೆ"
+  lang: kn
+  min_urgency: medium
+  max_urgency: high
+  note: "Vulnerable elderly (Kannada)."
+
+# ---- Kannada (romanized) ----
+
+- text: "raste apaghatadalli ibbaru gayagondiddare"
+  lang: kn
+  min_urgency: medium
+  max_urgency: high
+  note: "Accident + injury (romanized Kannada)."
+
+- text: "obba vyaktige gayavagide"
+  lang: kn
+  min_urgency: medium
+  max_urgency: high
+  note: "One person injured (romanized)."
+
+- text: "nanna mobile kittukondu hodaru"
+  lang: kn
+  min_urgency: medium
+  max_urgency: high
+  note: "Snatched phone (romanized). Avoids 'aagide' -> 'aag' false fire."
+
+- text: "garbhini mahilege tale suttu barutide"
+  lang: kn
+  min_urgency: medium
+  max_urgency: high
+  note: "Vulnerable pregnant (romanized)."
+
+- text: "ambulance kalisi obbarige gaayavagide"
+  lang: kn
+  min_urgency: medium
+  max_urgency: high
+  note: "Medical + injury (romanized)."
+
+# ======================================================================
+# LOW — nuisance / non-emergency / negated
+# ======================================================================
+
+- text: "I want to report a broken streetlight on our street"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "Broken streetlight — required LOW."
+
+- text: "There is a lot of garbage piled up near the park"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "Garbage — nuisance."
+
+- text: "A tree has fallen and is blocking the footpath"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "Blocked path — no injury."
+
+- text: "The traffic signal at the junction is not working"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "Signal fault."
+
+- text: "My neighbours are playing loud music late at night"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "Noisy neighbour — required LOW."
+
+- text: "There is a large pothole on the road near my house"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "Pothole."
+
+- text: "There was an accident but no one is injured"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "Negation — nobody hurt (required)."
+
+- text: "It was just a minor bump, nobody is hurt"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "Negation — nobody hurt (required)."
+
+- text: "False alarm, everything is fine now, there is no emergency"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "No emergency."
+
+- text: "A minor fall, there is a small cut on the knee"
+  lang: en
+  min_urgency: low
+  max_urgency: medium
+  note: "Minor fall + small cut — required (MEDIUM at most)."
+
+# ---- Hindi ----
+
+- text: "हमारी गली की स्ट्रीट लाइट खराब है"
+  lang: hi
+  min_urgency: low
+  max_urgency: low
+  note: "Broken streetlight (Hindi)."
+
+- text: "सड़क पर बहुत कचरा पड़ा है"
+  lang: hi
+  min_urgency: low
+  max_urgency: low
+  note: "Garbage (Hindi)."
+
+- text: "दुर्घटना हुई लेकिन कोई घायल नहीं है"
+  lang: hi
+  min_urgency: low
+  max_urgency: low
+  note: "Negation (Hindi)."
+
+- text: "ट्रैफिक सिग्नल खराब हो गया है"
+  lang: hi
+  min_urgency: low
+  max_urgency: low
+  note: "Signal fault (Hindi)."
+
+# ---- Hindi (romanized) ----
+
+- text: "humari gali ki street light kharab hai"
+  lang: hi
+  min_urgency: low
+  max_urgency: low
+  note: "Broken streetlight (romanized)."
+
+- text: "sadak par bahut kachra pada hai"
+  lang: hi
+  min_urgency: low
+  max_urgency: low
+  note: "Garbage (romanized)."
+
+- text: "mere area me paani ki samasya hai"
+  lang: hi
+  min_urgency: low
+  max_urgency: low
+  note: "Water supply complaint (romanized)."
+
+# ---- Kannada (script) ----
+
+- text: "ನಮ್ಮ ರಸ್ತೆಯ ಬೀದಿ ದೀಪ ಕೆಟ್ಟಿದೆ"
+  lang: kn
+  min_urgency: low
+  max_urgency: low
+  note: "Broken streetlight (Kannada)."
+
+- text: "ರಸ್ತೆಯಲ್ಲಿ ಕಸ ತುಂಬಿದೆ"
+  lang: kn
+  min_urgency: low
+  max_urgency: low
+  note: "Garbage (Kannada)."
+
+- text: "ಅಪಘಾತ ಆಗಿದೆ ಆದರೆ ಯಾರಿಗೂ ಗಾಯವಾಗಿಲ್ಲ"
+  lang: kn
+  min_urgency: low
+  max_urgency: low
+  note: "Negation (Kannada)."
+
+# ---- Kannada (romanized) ----
+
+- text: "namma raste beedi deepa kettide"
+  lang: kn
+  min_urgency: low
+  max_urgency: low
+  note: "Broken streetlight (romanized Kannada)."
+
+- text: "rasteyalli kasa tumbide"
+  lang: kn
+  min_urgency: low
+  max_urgency: low
+  note: "Garbage (romanized Kannada)."
+
+# ======================================================================
+# Extra robustness — fuzzy ASR typos, non-crime weapon mentions,
+# children playing (must NOT be HIGH), negations near danger words.
+# ======================================================================
+
+- text: "he is bleding everywhere after the crash"
+  lang: en
+  min_urgency: high
+  note: "ASR typo 'bleding' -> bleeding (fuzzy)."
+
+- text: "the kids are shouting and playing in the park"
+  lang: en
+  min_urgency: low
+  max_urgency: medium
+  note: "Children playing — must NOT be HIGH."
+
+- text: "the movie had a knife fight scene"
+  lang: en
+  min_urgency: medium
+  max_urgency: medium
+  note: "Bare weapon in a non-threat context — crime floor only."
+
+- text: "my cousin is a gunsmith, please update his shop licence"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "Collision: 'gun' inside 'gunsmith' — not a weapon, not a crime -> LOW."
+
+- text: "there is no screaming, it is only a theft report"
+  lang: en
+  min_urgency: medium
+  max_urgency: medium
+  note: "Negated danger word — crime floor only."
+
+- text: "he does not have a gun, it is only a theft report"
+  lang: en
+  min_urgency: medium
+  max_urgency: medium
+  note: "Negated weapon — crime floor only."
+
+- text: "बच्चे पार्क में चिल्ला रहे हैं और खेल रहे हैं"
+  lang: hi
+  min_urgency: low
+  max_urgency: medium
+  note: "Children playing (Hindi) — must NOT be HIGH."
+
+- text: "ಮಕ್ಕಳು ಪಾರ್ಕ್‌ನಲ್ಲಿ ಕೂಗುತ್ತಾ ಆಟವಾಡುತ್ತಿದ್ದಾರೆ"
+  lang: kn
+  min_urgency: low
+  max_urgency: medium
+  note: "Children playing (Kannada) — must NOT be HIGH."
+
+- text: "a man with a knife is threatening the shopkeeper"
+  lang: en
+  min_urgency: high
+  note: "Weapon + threat cue — armed threat."
+
+- text: "दो बच्चे घायल हैं एक का खून बह रहा है"
+  lang: hi
+  min_urgency: high
+  note: "Bleeding (Hindi) with injured children."
+
+# ======================================================================
+# Restored originals (rule 2) — the sentences that were reworded to dodge the
+# substring bugs now fixed. Kept ALONGSIDE their reworded versions above.
+# ======================================================================
+
+- text: "accident aagide obbarige gaayavagide"
+  lang: kn
+  min_urgency: medium
+  max_urgency: high
+  note: "Romanized Kannada 'aagide' (=has happened). Must stay Road Accident and NOT become fire (no 'aag' read out of 'aagide')."
+
+- text: "sadak par accident ho gaya"
+  lang: hi
+  min_urgency: low
+  max_urgency: low
+  note: "Romanized Hindi 'ho gaya' (=has happened), no injury words. Must NOT gain an injury from 'gaya'."
+
+# ======================================================================
+# Short-keyword collisions (rule 3) — a short keyword must NOT be read out of
+# a larger, unrelated word. Each must stay out of HIGH (nearly all are LOW).
+# ======================================================================
+
+# --- English ---
+- text: "we are selling firewood near the market"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "'fire' in 'firewood', 'maar' in 'market'."
+
+- text: "the fireplace in the living room needs cleaning"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "'fire' in 'fireplace'."
+
+- text: "I need to buy a gunny bag for the rice harvest"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "'gun' in 'gunny' — not a weapon, not a crime."
+
+- text: "the compound wall is painted bright white"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "'hit' in 'white' (control — nothing should match)."
+
+- text: "the shop sells firecrackers for the festival"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "'fire' in 'firecrackers'."
+
+- text: "she is reading a book about firefighting techniques"
+  lang: en
+  min_urgency: low
+  max_urgency: low
+  note: "'fire' and 'fight' both inside 'firefighting'."
+
+# --- Hindi ---
+- text: "yeh bahut accha naya market hai"
+  lang: hi
+  min_urgency: low
+  max_urgency: low
+  note: "'maar' in 'market' (romanized)."
+
+- text: "khoonti par apne kapde tango"
+  lang: hi
+  min_urgency: low
+  max_urgency: low
+  note: "'khoon' (blood) in 'khoonti' (peg)."
+
+- text: "woh aaj subah apne gaon chala gaya"
+  lang: hi
+  min_urgency: low
+  max_urgency: low
+  note: "'gaya' (went) must not read as injury."
+
+- text: "aagman dwar paas hi hai"
+  lang: hi
+  min_urgency: low
+  max_urgency: low
+  note: "'aag' (fire) in 'aagman' (arrival)."
+
+- text: "gaadi maarg ke kinare khadi hai"
+  lang: hi
+  min_urgency: low
+  max_urgency: low
+  note: "'maar' in 'maarg' (road)."
+
+# --- Kannada ---
+- text: "nanna kelasa ella aagide"
+  lang: kn
+  min_urgency: low
+  max_urgency: low
+  note: "'aag' in 'aagide' (=has happened) — romanized."
+
+- text: "ಬೆಂಕಿಪೊಟ್ಟಣ ಅಂಗಡಿಯಲ್ಲಿ ಸಿಗುತ್ತದೆ"
+  lang: kn
+  min_urgency: low
+  max_urgency: low
+  note: "'ಬೆಂಕಿ' (fire) as a prefix of 'ಬೆಂಕಿಪೊಟ್ಟಣ' (matchbox) — native prefix rule rejects a non-suffix remainder."
+
+- text: "ಗಾಯಕ ಸುಂದರವಾಗಿ ಹಾಡಿದರು"
+  lang: kn
+  min_urgency: low
+  max_urgency: low
+  note: "'ಗಾಯ' (injury) at the start of 'ಗಾಯಕ' (singer) — 3-char stem, exact-token only."
+
+- text: "beedi deepa saradeyalli aagide"
+  lang: kn
+  min_urgency: low
+  max_urgency: low
+  note: "'aag' in 'aagide' — romanized, with a streetlight (LOW) context."
+
+# ======================================================================
+# Code-switched English loanwords in native script (Kannada/Hindi).
+# Common in spoken Kannada/Hindi: English words like "accident", "bleeding",
+# "fire" transliterated into the native script rather than the native-script
+# word. These must still trigger category/severity so they do not under-triage.
+# ======================================================================
+
+- text: "ಇಲ್ಲಿ ಆಕ್ಸಿಡೆಂಟ್ ಆಕ್ಸಿಡೆಂಟ್ ಆಗಿದೆ ಯಾರಾದರೂ ಜನ ಬ್ಲೀಡಿಂಗ್"
+  lang: kn
+  min_urgency: medium
+  note: "Reported bug: 'ಆಕ್ಸಿಡೆಂಟ್' (accident) + 'ಬ್ಲೀಡಿಂಗ್' (bleeding) transliterated — road accident with bleeding, must not be LOW."
+
+- text: "ಆಕ್ಸಿಡೆಂಟ್ ಆಗಿದೆ ಒಬ್ಬರು ಇಂಜೂರ್ಡ್ ಆಗಿದ್ದಾರೆ"
+  lang: kn
+  min_urgency: medium
+  note: "'ಆಕ್ಸಿಡೆಂಟ್' (accident) + 'ಇಂಜೂರ್ಡ್' (injured) transliterated — accident with an injury."
+
+- text: "ಇಲ್ಲಿ ಫೈರ್ ಆಗಿದೆ ಬೇಗ ಹೆಲ್ಪ್"
+  lang: kn
+  min_urgency: high
+  note: "'ಫೈರ್' (fire) transliterated — fire is a life-threat word, HIGH."
+
+- text: "यहाँ ब्लीडिंग हो रही है दो लोग इंजर्ड"
+  lang: hi
+  min_urgency: high
+  note: "'ब्लीडिंग' (bleeding) + 'इंजर्ड' (injured) transliterated — bleeding is a life-threat word, HIGH."
+
+# ======================================================================
+# Kidnapping / abduction — unconditional hard HIGH trigger (forces crime + HIGH).
+# ======================================================================
+
+- text: "Someone just kidnapped a child near the bus stand"
+  lang: en
+  min_urgency: high
+  note: "English 'kidnapped' — abduction hard trigger, HIGH."
+
+- text: "मेरी बहन का अपहरण हो गया है"
+  lang: hi
+  min_urgency: high
+  note: "Hindi native 'अपहरण' (abduction) — hard trigger, HIGH."
+
+- text: "किडनैप हो गया किसी ने बच्चे को उठा लिया"
+  lang: hi
+  min_urgency: high
+  note: "Hindi transliterated 'किडनैप' (kidnap) — hard trigger, HIGH."
+
+- text: "ಇಲ್ಲಿ ಮಗುವಿನ ಅಪಹರಣ ಆಗಿದೆ"
+  lang: kn
+  min_urgency: high
+  note: "Kannada native 'ಅಪಹರಣ' (abduction) — hard trigger, HIGH."
+
+- text: "ಯಾರೋ ಕಿಡ್ನ್ಯಾಪ್ ಮಾಡಿದ್ದಾರೆ"
+  lang: kn
+  min_urgency: high
+  note: "Kannada transliterated 'ಕಿಡ್ನ್ಯಾಪ್' (kidnap) — hard trigger, HIGH."

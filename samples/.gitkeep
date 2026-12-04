@@ -1,0 +1,3 @@
+# Put recorded emergency clips here, named with a language prefix:
+#   en_*.wav  hi_*.wav  kn_*.wav
+# scripts/stt_test.py reads every audio file in this folder.

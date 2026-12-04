@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EchoSOS home-screen widget: a big red circular SOS button, the app name
+     and a short hint. The click is wired in SosWidgetProvider. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@drawable/widget_background"
+    android:padding="10dp">
+
+    <TextView
+        android:id="@+id/widget_sos_button"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:background="@drawable/widget_sos_button"
+        android:gravity="center"
+        android:text="@string/widget_sos"
+        android:textColor="#FFFFFF"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:contentDescription="@string/widget_description" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/widget_app_name"
+        android:textColor="#102A2A"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="1dp"
+        android:text="@string/widget_tap_hint"
+        android:textColor="#64748B"
+        android:textSize="11sp" />
+
+</LinearLayout>

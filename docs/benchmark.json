@@ -1,0 +1,444 @@
+{
+  "generated_at": "2026-11-30T12:44:44.493319+00:00",
+  "assumptions": {
+    "http_header_bytes": 300,
+    "handshake_rtts": 2,
+    "transfer_formula": "transfer_s = (handshake_rtts * RTT  [first request only]) + RTT + (bytes * 8) / uplink_bps",
+    "link_profiles": {
+      "2G-like": {
+        "uplink_kbps": 50,
+        "rtt_ms": 800
+      },
+      "Slow 3G": {
+        "uplink_kbps": 400,
+        "rtt_ms": 400
+      },
+      "4G": {
+        "uplink_kbps": 5000,
+        "rtt_ms": 60
+      }
+    },
+    "opus_bitrates_kbps": [
+      16,
+      12
+    ],
+    "stt_warmup_runs": 1,
+    "stt_timed_runs": 3,
+    "extract_runs": 100
+  },
+  "measurements": [
+    {
+      "clip": "en_1.m4a",
+      "language": "en",
+      "duration_s": 8.853333,
+      "raw_size_bytes": 145226,
+      "opus_bytes": {
+        "16": 20266,
+        "12": 16017
+      },
+      "alert_json_bytes": 122,
+      "alert_total_bytes": 422,
+      "stt_raw_s": 1.0786045389999117,
+      "stt_opus_s": {
+        "16": 1.08645706599998,
+        "12": 1.168032884000013
+      },
+      "extract_s": 8.847000003697758e-06,
+      "sim_opus": {
+        "16": 1.0,
+        "12": 1.0
+      },
+      "transcripts": {
+        "raw": "There has been an accident near me, the bus stand. Two people are injured. Please send an ambulance.",
+        "opus16": "There has been an accident near me, the bus stand. Two people are injured. Please send an ambulance.",
+        "opus12": "There has been an accident near me, the bus stand. Two people are injured. Please send an ambulance."
+      }
+    },
+    {
+      "clip": "hi_1.m4a",
+      "language": "hi",
+      "duration_s": 10.688,
+      "raw_size_bytes": 174562,
+      "opus_bytes": {
+        "16": 24230,
+        "12": 19136
+      },
+      "alert_json_bytes": 122,
+      "alert_total_bytes": 422,
+      "stt_raw_s": 2.7046647959999746,
+      "stt_opus_s": {
+        "16": 2.6521816619999754,
+        "12": 2.4081612390000373
+      },
+      "extract_s": 1.0993999921993236e-05,
+      "sim_opus": {
+        "16": 1.0,
+        "12": 0.9943502824858758
+      },
+      "transcripts": {
+        "raw": "यहाँ एक एक्सीडेंट हुआ है मेरे सामने बस स्टैंड के सामने दो लोग घायल है एक एम्बुलेंस भेजना",
+        "opus16": "यहाँ एक एक्सीडेंट हुआ है मेरे सामने बस स्टैंड के सामने दो लोग घायल है एक एम्बुलेंस भेजना",
+        "opus12": "यहाँ एक एक्सीडेंट हुआ है मेरे सामने बस स्टैंड के सामने दो लोग घायल हैं एक एम्बुलेंस भेजना"
+      }
+    },
+    {
+      "clip": "kn_1.m4a",
+      "language": "kn",
+      "duration_s": 11.477333,
+      "raw_size_bytes": 186398,
+      "opus_bytes": {
+        "16": 26580,
+        "12": 20967
+      },
+      "alert_json_bytes": 122,
+      "alert_total_bytes": 422,
+      "stt_raw_s": 2.485281463999968,
+      "stt_opus_s": {
+        "16": 2.437000745999967,
+        "12": 2.444233215000054
+      },
+      "extract_s": 1.01200000699464e-05,
+      "sim_opus": {
+        "16": 1.0,
+        "12": 1.0
+      },
+      "transcripts": {
+        "raw": "ಬಸ್ ನಿಲ್ದಾಣದ ಬಳಿ ಅಪಘಾತ ಸಂಭವಿಸಿದೆ ಇಬ್ಬರು ವ್ಯಕ್ತಿಗಳಿಗೆ ಗಾಯಗಳಾಗಿವೆ ದಯವಿಟ್ಟು ಆಂಬ್ಯುಲೆನ್ಸ್ ಕಳುಹಿಸಿ",
+        "opus16": "ಬಸ್ ನಿಲ್ದಾಣದ ಬಳಿ ಅಪಘಾತ ಸಂಭವಿಸಿದೆ ಇಬ್ಬರು ವ್ಯಕ್ತಿಗಳಿಗೆ ಗಾಯಗಳಾಗಿವೆ ದಯವಿಟ್ಟು ಆಂಬ್ಯುಲೆನ್ಸ್ ಕಳುಹಿಸಿ",
+        "opus12": "ಬಸ್ ನಿಲ್ದಾಣದ ಬಳಿ ಅಪಘಾತ ಸಂಭವಿಸಿದೆ ಇಬ್ಬರು ವ್ಯಕ್ತಿಗಳಿಗೆ ಗಾಯಗಳಾಗಿವೆ ದಯವಿಟ್ಟು ಆಂಬ್ಯುಲೆನ್ಸ್ ಕಳುಹಿಸಿ"
+      }
+    }
+  ],
+  "scenarios": {
+    "2G-like": [
+      {
+        "language": "en",
+        "scenario": "Baseline (raw upload)",
+        "first_signal_s": 35.61610638599991,
+        "text_s": 35.61610638599991,
+        "full_details_s": 35.61610638599991,
+        "bytes_sent": 145526,
+        "saved_pct": 0.0
+      },
+      {
+        "language": "en",
+        "scenario": "Baseline + Opus (no Tier 0, 16 kbps)",
+        "first_signal_s": 15.630358912999984,
+        "text_s": 15.630358912999984,
+        "full_details_s": 15.630358912999984,
+        "bytes_sent": 20566,
+        "saved_pct": 85.86781743468521
+      },
+      {
+        "language": "en",
+        "scenario": "EchoSOS (tiered, 16 kbps)",
+        "first_signal_s": 2.4675200000000004,
+        "text_s": 14.03035006599998,
+        "full_details_s": 14.030358912999983,
+        "bytes_sent": 20988,
+        "saved_pct": 85.57783488861097
+      },
+      {
+        "language": "en",
+        "scenario": "EchoSOS (tiered, 12 kbps)",
+        "first_signal_s": 2.4675200000000004,
+        "text_s": 13.432085884000013,
+        "full_details_s": 13.432094731000017,
+        "bytes_sent": 16739,
+        "saved_pct": 88.49758805986559
+      },
+      {
+        "language": "hi",
+        "scenario": "Baseline (raw upload)",
+        "first_signal_s": 43.7705957899999,
+        "text_s": 43.7705957899999,
+        "full_details_s": 43.7705957899999,
+        "bytes_sent": 174862,
+        "saved_pct": 0.0
+      },
+      {
+        "language": "hi",
+        "scenario": "Baseline + Opus (no Tier 0, 16 kbps)",
+        "first_signal_s": 19.664992655999896,
+        "text_s": 19.664992655999896,
+        "full_details_s": 19.664992655999896,
+        "bytes_sent": 24530,
+        "saved_pct": 85.97179490112202
+      },
+      {
+        "language": "hi",
+        "scenario": "EchoSOS (tiered, 16 kbps)",
+        "first_signal_s": 2.4675200000000004,
+        "text_s": 18.064981661999976,
+        "full_details_s": 18.064992655999898,
+        "bytes_sent": 24952,
+        "saved_pct": 85.73046173554003
+      },
+      {
+        "language": "hi",
+        "scenario": "EchoSOS (tiered, 12 kbps)",
+        "first_signal_s": 2.4675200000000004,
+        "text_s": 17.00592123900004,
+        "full_details_s": 17.00593223299996,
+        "bytes_sent": 19858,
+        "saved_pct": 88.64361610870286
+      },
+      {
+        "language": "kn",
+        "scenario": "Baseline (raw upload)",
+        "first_signal_s": 46.23430458400004,
+        "text_s": 46.23430458400004,
+        "full_details_s": 46.23430458400004,
+        "bytes_sent": 186698,
+        "saved_pct": 0.0
+      },
+      {
+        "language": "kn",
+        "scenario": "Baseline + Opus (no Tier 0, 16 kbps)",
+        "first_signal_s": 20.615143866000036,
+        "text_s": 20.615143866000036,
+        "full_details_s": 20.615143866000036,
+        "bytes_sent": 26880,
+        "saved_pct": 85.60241673719054
+      },
+      {
+        "language": "kn",
+        "scenario": "EchoSOS (tiered, 16 kbps)",
+        "first_signal_s": 2.4675200000000004,
+        "text_s": 19.015133745999968,
+        "full_details_s": 19.015143866000038,
+        "bytes_sent": 27302,
+        "saved_pct": 85.37638324995447
+      },
+      {
+        "language": "kn",
+        "scenario": "EchoSOS (tiered, 12 kbps)",
+        "first_signal_s": 2.4675200000000004,
+        "text_s": 18.124286215000055,
+        "full_details_s": 18.124296335000125,
+        "bytes_sent": 21689,
+        "saved_pct": 88.38284287994516
+      }
+    ],
+    "Slow 3G": [
+      {
+        "language": "en",
+        "scenario": "Baseline (raw upload)",
+        "first_signal_s": 14.042466385999916,
+        "text_s": 14.042466385999916,
+        "full_details_s": 14.042466385999916,
+        "bytes_sent": 145526,
+        "saved_pct": 0.0
+      },
+      {
+        "language": "en",
+        "scenario": "Baseline + Opus (no Tier 0, 16 kbps)",
+        "first_signal_s": 11.551118912999982,
+        "text_s": 11.551118912999982,
+        "full_details_s": 11.551118912999982,
+        "bytes_sent": 20566,
+        "saved_pct": 85.86781743468521
+      },
+      {
+        "language": "en",
+        "scenario": "EchoSOS (tiered, 16 kbps)",
+        "first_signal_s": 1.2084400000000002,
+        "text_s": 10.75111006599998,
+        "full_details_s": 10.751118912999983,
+        "bytes_sent": 20988,
+        "saved_pct": 85.57783488861097
+      },
+      {
+        "language": "en",
+        "scenario": "EchoSOS (tiered, 12 kbps)",
+        "first_signal_s": 1.2084400000000002,
+        "text_s": 10.747705884000013,
+        "full_details_s": 10.747714731000016,
+        "bytes_sent": 16739,
+        "saved_pct": 88.49758805986559
+      },
+      {
+        "language": "hi",
+        "scenario": "Baseline (raw upload)",
+        "first_signal_s": 18.0899157899999,
+        "text_s": 18.0899157899999,
+        "full_details_s": 18.0899157899999,
+        "bytes_sent": 174862,
+        "saved_pct": 0.0
+      },
+      {
+        "language": "hi",
+        "scenario": "Baseline + Opus (no Tier 0, 16 kbps)",
+        "first_signal_s": 15.030792655999898,
+        "text_s": 15.030792655999898,
+        "full_details_s": 15.030792655999898,
+        "bytes_sent": 24530,
+        "saved_pct": 85.97179490112202
+      },
+      {
+        "language": "hi",
+        "scenario": "EchoSOS (tiered, 16 kbps)",
+        "first_signal_s": 1.2084400000000002,
+        "text_s": 14.230781661999977,
+        "full_details_s": 14.230792655999899,
+        "bytes_sent": 24952,
+        "saved_pct": 85.73046173554003
+      },
+      {
+        "language": "hi",
+        "scenario": "EchoSOS (tiered, 12 kbps)",
+        "first_signal_s": 1.2084400000000002,
+        "text_s": 13.884881239000038,
+        "full_details_s": 13.88489223299996,
+        "bytes_sent": 19858,
+        "saved_pct": 88.64361610870286
+      },
+      {
+        "language": "kn",
+        "scenario": "Baseline (raw upload)",
+        "first_signal_s": 18.89658458400004,
+        "text_s": 18.89658458400004,
+        "full_details_s": 18.89658458400004,
+        "bytes_sent": 186698,
+        "saved_pct": 0.0
+      },
+      {
+        "language": "kn",
+        "scenario": "Baseline + Opus (no Tier 0, 16 kbps)",
+        "first_signal_s": 15.651943866000037,
+        "text_s": 15.651943866000037,
+        "full_details_s": 15.651943866000037,
+        "bytes_sent": 26880,
+        "saved_pct": 85.60241673719054
+      },
+      {
+        "language": "kn",
+        "scenario": "EchoSOS (tiered, 16 kbps)",
+        "first_signal_s": 1.2084400000000002,
+        "text_s": 14.851933745999967,
+        "full_details_s": 14.851943866000036,
+        "bytes_sent": 27302,
+        "saved_pct": 85.37638324995447
+      },
+      {
+        "language": "kn",
+        "scenario": "EchoSOS (tiered, 12 kbps)",
+        "first_signal_s": 1.2084400000000002,
+        "text_s": 14.746906215000054,
+        "full_details_s": 14.746916335000124,
+        "bytes_sent": 21689,
+        "saved_pct": 88.38284287994516
+      }
+    ],
+    "4G": [
+      {
+        "language": "en",
+        "scenario": "Baseline (raw upload)",
+        "first_signal_s": 10.344787985999915,
+        "text_s": 10.344787985999915,
+        "full_details_s": 10.344787985999915,
+        "bytes_sent": 145526,
+        "saved_pct": 0.0
+      },
+      {
+        "language": "en",
+        "scenario": "Baseline + Opus (no Tier 0, 16 kbps)",
+        "first_signal_s": 10.152704512999982,
+        "text_s": 10.152704512999982,
+        "full_details_s": 10.152704512999982,
+        "bytes_sent": 20566,
+        "saved_pct": 85.86781743468521
+      },
+      {
+        "language": "en",
+        "scenario": "EchoSOS (tiered, 16 kbps)",
+        "first_signal_s": 0.18067519999999998,
+        "text_s": 10.032695665999979,
+        "full_details_s": 10.032704512999983,
+        "bytes_sent": 20988,
+        "saved_pct": 85.57783488861097
+      },
+      {
+        "language": "en",
+        "scenario": "EchoSOS (tiered, 12 kbps)",
+        "first_signal_s": 0.18067519999999998,
+        "text_s": 10.107473084000013,
+        "full_details_s": 10.107481931000017,
+        "bytes_sent": 16739,
+        "saved_pct": 88.49758805986559
+      },
+      {
+        "language": "hi",
+        "scenario": "Baseline (raw upload)",
+        "first_signal_s": 13.852454989999897,
+        "text_s": 13.852454989999897,
+        "full_details_s": 13.852454989999897,
+        "bytes_sent": 174862,
+        "saved_pct": 0.0
+      },
+      {
+        "language": "hi",
+        "scenario": "Baseline + Opus (no Tier 0, 16 kbps)",
+        "first_signal_s": 13.559440655999898,
+        "text_s": 13.559440655999898,
+        "full_details_s": 13.559440655999898,
+        "bytes_sent": 24530,
+        "saved_pct": 85.97179490112202
+      },
+      {
+        "language": "hi",
+        "scenario": "EchoSOS (tiered, 16 kbps)",
+        "first_signal_s": 0.18067519999999998,
+        "text_s": 13.439429661999975,
+        "full_details_s": 13.439440655999897,
+        "bytes_sent": 24952,
+        "saved_pct": 85.73046173554003
+      },
+      {
+        "language": "hi",
+        "scenario": "EchoSOS (tiered, 12 kbps)",
+        "first_signal_s": 0.18067519999999998,
+        "text_s": 13.187258839000037,
+        "full_details_s": 13.18726983299996,
+        "bytes_sent": 19858,
+        "saved_pct": 88.64361610870286
+      },
+      {
+        "language": "kn",
+        "scenario": "Baseline (raw upload)",
+        "first_signal_s": 14.441341384000038,
+        "text_s": 14.441341384000038,
+        "full_details_s": 14.441341384000038,
+        "bytes_sent": 186698,
+        "saved_pct": 0.0
+      },
+      {
+        "language": "kn",
+        "scenario": "Baseline + Opus (no Tier 0, 16 kbps)",
+        "first_signal_s": 14.137351866000037,
+        "text_s": 14.137351866000037,
+        "full_details_s": 14.137351866000037,
+        "bytes_sent": 26880,
+        "saved_pct": 85.60241673719054
+      },
+      {
+        "language": "kn",
+        "scenario": "EchoSOS (tiered, 16 kbps)",
+        "first_signal_s": 0.18067519999999998,
+        "text_s": 14.017341745999968,
+        "full_details_s": 14.017351866000038,
+        "bytes_sent": 27302,
+        "saved_pct": 85.37638324995447
+      },
+      {
+        "language": "kn",
+        "scenario": "EchoSOS (tiered, 12 kbps)",
+        "first_signal_s": 0.18067519999999998,
+        "text_s": 14.015593415000053,
+        "full_details_s": 14.015603535000123,
+        "bytes_sent": 21689,
+        "saved_pct": 88.38284287994516
+      }
+    ]
+  }
+}

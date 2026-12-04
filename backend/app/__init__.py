@@ -1,0 +1,1 @@
+"""EchoSOS backend application package."""

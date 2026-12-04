@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EchoSOS SOS widget. Resizable, minimum ~2x2 cells, no configure activity
+     (android:configure is intentionally absent). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="110dp"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:initialLayout="@layout/widget_sos"
+    android:previewLayout="@layout/widget_sos"
+    android:previewImage="@drawable/widget_preview"
+    android:description="@string/widget_description"
+    android:updatePeriodMillis="0" />

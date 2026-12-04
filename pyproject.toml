@@ -1,0 +1,50 @@
+[project]
+name = "echosos"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "bcrypt>=5.0.0",
+    "fastapi>=0.165.0",
+    "faster-whisper>=1.2.1",
+    "httpx>=0.29.0",
+    "numpy>=2.4.6",
+    "pydantic>=2.14.4",
+    "pyjwt>=2.15.1",
+    "pymongo[srv]>=4.20.2",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
+    "twilio>=9.13.0",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.optional-dependencies]
+# Feasibility spike only (scripts/indic_spike.py). Kept out of the main env so
+# it stays light. Install with: uv sync --extra indic
+# torch/torchaudio come from the PyTorch CPU index (see [tool.uv.sources]).
+indic = [
+    "transformers>=4.40",
+    "torch>=2.2",
+    "torchaudio>=2.2",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pyyaml>=6.0",
+    "websockets>=17.4",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+# Make the project root importable so `backend.app...` resolves.
+pythonpath = ["."]
+testpaths = ["backend/tests"]
